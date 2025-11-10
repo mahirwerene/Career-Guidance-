@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CareerGuide — Career guidance & consultation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #0f172a;
+      --bg2: #0b1220;
+      --accent: #7c3aed;
+      --accent-2:#06b6d4;
+      --glass: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.03);
+      --muted: rgba(255,255,255,0.6);
+      --radius: 16px;
+      --max-width: 1100px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:#fff}
+    .container{max-width:var(--max-width);margin:32px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between}
+    nav{display:flex;gap:20px}
+    nav a{color:#fff;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;transition:0.2s;cursor:pointer}
+    nav a.active{background:var(--glass)}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo svg{width:56px;height:56px}
+    .brand{font-weight:800;font-size:1.25rem;letter-spacing:0.4px}
+    .tag{font-size:0.8rem;color:var(--muted);margin-top:4px}
+    section{margin-top:24px;display:none}
+    section.active{display:block}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:20px;box-shadow:0 6px 30px rgba(2,6,23,0.6);backdrop-filter: blur(8px)}
+    footer{margin-top:28px;color:var(--muted);font-size:0.9rem;display:flex;justify-content:space-between;align-items:center}
+    input,textarea,button,select{width:100%;padding:12px;margin-top:6px;margin-bottom:16px;border-radius:8px;border:none;font-family:inherit;background:rgba(255,255,255,0.03);color:#fff}
+    button{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#061028;font-weight:700;cursor:pointer;padding:12px;border-radius:12px}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media (max-width:980px){.two-col{grid-template-columns:1fr}}
+    .spinner{width:28px;height:28px;border-radius:50%;border:4px solid rgba(255,255,255,0.12);border-top-color:var(--accent);animation:spin 1s linear infinite;display:inline-block;vertical-align:middle;margin-left:8px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .muted{color:var(--muted)}
+    .examples{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .example{background:var(--glass);padding:10px;border-radius:10px;font-weight:600;font-size:0.9rem}
+    .integrations{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .chip{padding:6px 10px;background:rgba(255,255,255,0.03);border-radius:999px;font-weight:600}
+    pre{background:rgba(0,0,0,0.15);padding:12px;border-radius:8px;overflow:auto;color:#fff}
+    .logo-compact{display:flex;align-items:center;gap:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-compact">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#7c3aed" />
+                <stop offset="1" stop-color="#06b6d4" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="8" width="56" height="48" rx="10" fill="url(#g1)"></rect>
+            <path d="M16 40c6-8 12-12 18-12s12 4 18 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"></path>
+            <circle cx="32" cy="22" r="6" fill="#fff"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="brand">CareerGuide</div>
+          <div class="tag">Personalized career guidance & consultation</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-link active" data-target="home">Home</a>
+        <a class="nav-link" data-target="consultation">Consultation Form</a>
+        <a class="nav-link" data-target="integrations">Integrations</a>
+        <a class="nav-link" data-target="contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HOME (700+ words) -->
+    <section id="home" class="card active" aria-labelledby="homeTitle">
+      <h1 id="homeTitle">What a Career Is — And Why Choosing One Carefully Matters</h1>
+
+      <p class="muted">A career is more than a job. It is the long arc of your working life: the collection of roles you take on, the skills you build, and the contribution you make. While a job may meet immediate financial needs, a career is a sustained trajectory that blends personal strengths, values, and long-term aspirations. Choosing a career thoughtfully helps you align day-to-day work with deeper meaning, and it creates a framework for growth, learning and personal satisfaction.</p>
+
+      <p>Understanding what a career is begins with recognizing its multiple dimensions. A career includes the technical skills you develop, the relationships you establish, and the reputation you build over time. It also includes the choices you make about where to work (industry, organization size, culture), how to work (team-based, independent, leadership), and how to grow (formal education, certificates, practical experience). Because careers unfold over decades, the impact of early choices accumulates: your first positions, mentors, and learning experiences shape the opportunities available to you later.</p>
+
+      <p>There are many good reasons why people should select careers deliberately rather than drift into them. First, time is finite. A typical working life stretches for multiple decades — as much as one-third of your waking lifetime can be spent working. Choosing a career that fits your personality and values increases the chance that your daily work will be energizing rather than draining. People who wake up motivated by their work are more resilient in the face of setbacks and more likely to maintain a steady drive toward long-term goals.</p>
+
+      <p>Second, career decisions affect financial security and lifestyle. Different professions offer different income trajectories, benefits, flexibility, and geographic options. Someone who prioritizes stability and family-friendly schedules might look for careers with steady hours and reliable compensation, while another person drawn to travel and variety might accept irregular hours for richer experiential rewards. Making an informed choice helps you plan practical elements of life — where you live, how you budget, and what you can invest in (education, tools, or even early ventures).</p>
+
+      <p>Third, the right career allows you to use your strengths. Each person has a mix of talents — analytical thinking, empathy, creativity, project management, hands-on skill. A career that aligns with those strengths amplifies your potential to produce meaningful work and to be promoted into roles that match your aptitude. Misalignment, conversely, often causes burnout and a sense that time is being wasted. Career guidance helps identify which roles will leverage your natural abilities and which pathways will require longer periods of development.</p>
+
+      <p>Fourth, careers shape your social identity and contribution. People are often defined by what they do. Teachers influence generations, engineers build infrastructure, nurses care for communities, entrepreneurs create jobs — careers can be public-facing and socially meaningful. Choosing a career gives you an opportunity to decide how you want to contribute to society and to whom. This element of contribution is central to enduring job satisfaction; it converts routine tasks into parts of a larger purpose.</p>
+
+      <p>The modern world also adds new considerations. Technology and globalization have accelerated change in labor markets. Roles that were stable a generation ago may now be automated; new fields are emerging constantly (for example, machine learning, renewable energy, and user-experience research). This makes adaptability a critical factor in career choice. Choosing a career with growth potential and transferable skills — such as problemsolving, communication, and learning agility — reduces risk and increases long-term options.</p>
+
+      <p>Career planning is a process: self-reflection, exploration, testing, and adaptation. Start with self-knowledge — your values, temperament, interests, and constraints. Then explore options with informational interviews, internships, and short projects to test fit. Seek mentors who can accelerate your understanding of what day-to-day life is like in a role. Build a learning plan that targets the skills that matter. Over time, revisit and refine the plan: careers are not fixed, and most successful professionals pivot multiple times.</p>
+
+      <p>Finally, professional advice matters. Career consultants and guidance services help translate your history and goals into a realistic plan. They can help you craft applications, practice interviews, and structure your learning path. Good guidance clarifies choices and speeds up progress; it can also reveal options you wouldn’t have otherwise considered. At CareerGuide, we aim to provide tools and consulting that help you choose and shape a career that fits not only your capabilities but also the life you want to build.</p>
+
+      <div class="examples" aria-hidden="false" style="margin-top:16px">
+        <div class="example">Software Developer — builds applications & systems</div>
+        <div class="example">UX Designer — mixes creativity & empathy</div>
+        <div class="example">Data Scientist — extracts insights from data</div>
+        <div class="example">Teacher — mentors and shapes future minds</div>
+        <div class="example">Entrepreneur — builds businesses from ideas</div>
+      </div>
+    </section>
+
+    <!-- CONSULTATION FORM -->
+    <section id="consultation" class="card" aria-labelledby="consultTitle">
+      <h2 id="consultTitle">Get a free consultation — tell us about you</h2>
+      <form id="consultForm" autocomplete="on">
+        <div class="two-col">
+          <div>
+            <label for="c_name">Full name</label>
+            <input id="c_name" name="name" type="text" placeholder="Jane Doe" required />
+          </div>
+          <div>
+            <label for="c_email">Email</label>
+            <input id="c_email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label for="c_hobbies">Hobbies (comma separated)</label>
+            <input id="c_hobbies" name="hobbies" type="text" placeholder="e.g., football, painting, coding" />
+          </div>
+          <div>
+            <label for="c_passions">Passions</label>
+            <input id="c_passions" name="passions" type="text" placeholder="e.g., helping people learn, building robots" />
+          </div>
+        </div>
+
+        <div>
+          <label for="c_talents">Talents / Strengths</label>
+          <input id="c_talents" name="talents" type="text" placeholder="e.g., public speaking, statistics" />
+        </div>
+
+        <div>
+          <label for="c_bio">Full biography</label>
+          <textarea id="c_bio" name="biography" placeholder="Write a concise biography — education, work history, goals..." required></textarea>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center">
+          <button type="submit">Send Consultation</button>
+          <button type="button" id="consultClear" class="ghost">Clear</button>
+        </div>
+        <div id="consultStatus" class="muted" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- INTEGRATIONS -->
+    <section id="integrations" class="card" aria-labelledby="intTitle">
+      <h2 id="intTitle">Popular Integrations</h2>
+      <p class="muted">These are suggested integrations to extend your site’s functionality — add them as needed.</p>
+      <div class="integrations">
+        <div class="chip">LinkedIn</div>
+        <div class="chip">Google / Google Sign-In</div>
+        <div class="chip">YouTube</div>
+        <div class="chip">Twitter / X</div>
+        <div class="chip">Calendly</div>
+        <div class="chip">Stripe (payments)</div>
+      </div>
+
+      <details style="margin-top:12px">
+        <summary style="font-weight:700;cursor:pointer">Developer notes (client-side snippets)</summary>
+        <div style="margin-top:8px;color:var(--muted)">
+          <pre>// YouTube (client-side example with API key)
+// fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&id=CHANNEL_ID&key=YOUR_API_KEY')
+//  .then(r=>r.json()).then(console.log)
+
+// LinkedIn OAuth must use server-side exchange for client secret.
+// Google Sign-In: use Google Identity Services (GSI) script.
+// Use Calendly embedded widget for bookings.</pre>
+        </div>
+      </details>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section id="contact" class="card" aria-labelledby="contactTitle">
+      <h2 id="contactTitle">Contact — send a message</h2>
+      <form id="contactForm">
+        <div class="two-col">
+          <div>
+            <label for="f_name">Name</label>
+            <input id="f_name" name="from_name" type="text" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="f_email">Email</label>
+            <input id="f_email" name="from_email" type="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div>
+          <label for="f_subject">Subject</label>
+          <input id="f_subject" name="subject" type="text" placeholder="Subject" required />
+        </div>
+
+        <div>
+          <label for="f_message">Message</label>
+          <textarea id="f_message" name="message" placeholder="Write your message here..." rows="6" required></textarea>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center">
+          <button type="submit">Send Message</button>
+          <button type="button" id="contactClear" class="ghost">Clear</button>
+          <div id="spinner" style="display:none" aria-hidden="true" class="spinner"></div>
+        </div>
+        <div id="statusMsg" class="muted" aria-live="polite" style="margin-top:8px"></div>
+      </form>
+    </section>
+
+    <footer>
+      <div>© <strong>CareerGuide</strong> — Personalized career guidance</div>
+      <div class="muted">Built with HTML, CSS & vanilla JS</div>
+    </footer>
+  </div>
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.emailjs.com/sdk/3.11.0/email.min.js"></script>
+
+  <script>
+    // === SPA Navigation ===
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        const target = link.getAttribute('data-target');
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // === EmailJS initialization (your public key) ===
+    // NOTE: This is the public key for EmailJS usage on the client-side.
+    emailjs.init("usEtqDfEwmBclhLMl"); // <-- Public Key
+
+    // === Contact form: send via EmailJS ===
+    const contactForm = document.getElementById('contactForm');
+    const statusMsg = document.getElementById('statusMsg');
+    const spinner = document.getElementById('spinner');
+
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      statusMsg.textContent = 'Sending...';
+      statusMsg.style.color = 'var(--muted)';
+      spinner.style.display = 'inline-block';
+
+      // service and template IDs you provided
+      const serviceID = 'service_47gzdi2';
+      const templateID = 'template_48zk33d';
+
+      emailjs.sendForm(serviceID, templateID, this)
+        .then(() => {
+          spinner.style.display = 'none';
+          statusMsg.textContent = '✅ Message sent successfully! Thank you.';
+          statusMsg.style.color = '#9ef6c0';
+          contactForm.reset();
+        })
+        .catch((err) => {
+          console.error('EmailJS error:', err);
+          spinner.style.display = 'none';
+          statusMsg.textContent = '❌ Failed to send message. Please try again later.';
+          statusMsg.style.color = '#ff9b9b';
+        });
+    });
+
+    // === Consultation form: optional send to EmailJS OR placeholder ===
+    const consultForm = document.getElementById('consultForm');
+    const consultStatus = document.getElementById('consultStatus');
+    consultForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      consultStatus.textContent = 'Sending consultation details...';
+      // If you'd like these to also go to your EmailJS template, uncomment & configure:
+      // emailjs.send(serviceID, consultTemplateID, {...});
+      // For now we simply show a success message and reset:
+      setTimeout(() => {
+        consultStatus.textContent = '✅ Consultation submitted! We will contact you soon.';
+        consultForm.reset();
+      }, 700);
+    });
+
+    // Clear buttons
+    document.getElementById('contactClear').addEventListener('click', () => {
+      contactForm.reset();
+      statusMsg.textContent = '';
+      spinner.style.display = 'none';
+    });
+    document.getElementById('consultClear').addEventListener('click', () => {
+      consultForm.reset();
+      consultStatus.textContent = '';
+    });
+
+    // Accessibility: focus first input when section becomes active
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const target = document.getElementById(link.getAttribute('data-target'));
+        const firstInput = target.querySelector('input,textarea,select');
+        if(firstInput) firstInput.focus();
+      });
+    });
+
+    // Keep Home visible on initial load
+    document.getElementById('home').classList.add('active');
+  </script>
+</body>
+</html>
